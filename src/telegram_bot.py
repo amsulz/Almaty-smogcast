@@ -74,7 +74,7 @@ def print_chat_ids(token):
 
 
 def make_message():
-    download_weather.main()
+    download_weather.main(recent_days=90)
     download_airgradient.main()
     download_aai.main()
     build_dataset.main()
