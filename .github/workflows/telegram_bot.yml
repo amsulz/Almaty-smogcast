@@ -33,9 +33,9 @@ jobs:
       # data/ is not on GitHub, so download it first. The model is in models/lgbm_bot.txt, no training here
       - run: python src/download_openaq.py
       - run: python src/download_cams.py
-      - run: python src/download_weather.py
-      - run: python src/build_dataset.py
-      # the bot itself downloads fresh AirGradient data and sends the forecast
+      # the bot itself downloads the weather (last 90 days) and fresh AirGradient data,
+      # builds the dataset and sends the forecast
+
       - run: python src/telegram_bot.py
       # keep every forecast in the repo, also if sending to Telegram failed
       - if: always()
